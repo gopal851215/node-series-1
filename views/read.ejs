@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Users</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-zinc-900 text-white min-h-screen p-10">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-10">
+        <h1 class="text-4xl font-bold tracking-tight">All Users</h1>
+        <a href="/" 
+           class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">
+           Back to Home
+        </a>
+    </div>
+
+    <!-- If No Users -->
+    <% if (users.length === 0) { %>
+        <div class="flex flex-col items-center justify-center mt-24 text-center space-y-4">
+            <p class="text-gray-400 text-lg">
+                No users found.
+            </p>
+<a href="/" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition"> Create Your First User </a>
+        </div>
+    <% } else { %>
+
+    <!-- Users Grid -->
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+        <% users.forEach(user => { %>
+            <div class="bg-zinc-800 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl hover:scale-105 transition duration-300">
+                
+                <!-- Image -->
+                <img src="<%= user.image || 'https://via.placeholder.com/300x200' %>" 
+                     alt="User Image" 
+                     class="w-full h-48 object-cover">
+
+                <div class="p-5">
+                    <!-- Name -->
+                    <h2 class="text-xl font-semibold mb-1">
+                        <%= user.name %>
+                    </h2>
+
+                    <!-- Email -->
+                    <p class="text-gray-400 text-sm mb-4 break-all">
+                        <%= user.email %>
+                    </p>
+
+                    <!-- Buttons -->
+                    <div class="flex justify-between items-center">
+                        
+                        <a href="/edit/<%= user._id %>" 
+                           class="bg-blue-500 hover:bg-blue-600 px-3 py-1 rounded-md text-sm transition">
+                            Edit
+                        </a>
+
+                        <a href="/delete/<%= user._id %>" 
+                           class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded-md text-sm transition">
+                            Delete
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        <% }) %>
+
+    </div>
+
+    <% } %>
+
+</body>
+</html>

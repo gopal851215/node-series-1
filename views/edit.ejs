@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit User</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+<div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+
+    <h2 class="text-2xl font-bold text-center mb-6">
+        Edit User
+    </h2>
+
+    <form action="/update/<%= user._id %>" method="POST" class="space-y-4">
+
+        <!-- Name -->
+        <input 
+            type="text"
+            name="name"
+            value="<%= user.name %>"
+            class="w-full p-2 border rounded"
+            required
+        >
+
+        <!-- Email -->
+        <input 
+            type="email"
+            name="email"
+            value="<%= user.email %>"
+            class="w-full p-2 border rounded"
+            required
+        >
+
+        <!-- Image -->
+        <input 
+            type="text"
+            name="image"
+            value="<%= user.image %>"
+            class="w-full p-2 border rounded"
+            required
+        >
+
+        <button 
+            type="submit"
+            class="w-full bg-green-600 text-white py-2 rounded">
+            Update User
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
